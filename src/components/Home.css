@@ -1,0 +1,165 @@
+/* ===== Home / Hero Section Styles ===== */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 6%;
+  min-height: 70vh;
+  max-width: 1200px; /* limits total width */
+  margin: 0 auto; /* centers the hero section */
+  background: linear-gradient(
+      rgba(255, 99, 71, 0.1),
+      rgba(255, 99, 71, 0.1)
+  );
+    /* ),
+    url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80")
+      center/cover no-repeat; */
+  flex-wrap: wrap;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px; /* adds smooth edges */
+}
+
+/* Optional overlay for text visibility */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+  border-radius: 10px;
+}
+
+/* ---- Left: Content ---- */
+.hero-content {
+  flex: 1;
+  max-width: 450px; /* narrower content block */
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+
+.discount {
+  color: #ffe4b5;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  color: #fff;
+  margin: 15px 0;
+}
+
+.subtext {
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+}
+
+.subtext a {
+  color: #ffe4b5;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.subtext a:hover {
+  color: #fff;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  background-color: #ff6347;
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+  background-color: #ff8266;
+  transform: scale(1.03);
+}
+
+/* ---- Right: Hero Image ---- */
+.hero-image {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 350px; /* slightly smaller */
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  border: 2px solid #fff;
+}
+
+/* ---- Badge ---- */
+.badge {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  background-color: #ff6347;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.badge span {
+  display: block;
+  font-size: 0.95rem;
+  color: #ffe4b5;
+}
+
+/* ---- Responsive Design ---- */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 5%;
+    min-height: auto;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .badge {
+    position: static;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    padding: 8px 20px;
+    font-size: 0.95rem;
+  }
+}
